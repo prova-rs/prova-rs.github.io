@@ -9,8 +9,13 @@ Prova is a single static binary named `prova` — no runtime, no interpreter, no
 ## Homebrew (macOS and Linux)
 
 ```shell
-brew install prova-rs/tap/prova
+brew tap prova-rs/tap
+brew install prova
 ```
+
+Run `brew tap` first. Current Homebrew loads formulae only from taps you trust, and an explicit
+`brew tap` is what trusts this one. If you install by full name (`brew install prova-rs/tap/prova`)
+and Homebrew reports the tap as untrusted, run `brew trust --tap prova-rs/tap` and retry.
 
 To pin a major line or an exact version:
 
@@ -21,6 +26,13 @@ brew install prova-rs/tap/prova@0.30.14   # exactly 0.30.14
 
 Homebrew serves the macOS arm64 and Linux builds. On an Intel Mac there is no prebuilt binary, and
 `brew install` refuses rather than install one that cannot run: build from source instead (below).
+
+:::note["Your Xcode is too outdated"]
+The formulae install a prebuilt binary but don't publish bottles yet, so on macOS Homebrew treats
+the install as a source build and requires the newest Xcode and Command Line Tools before it
+proceeds ([homebrew-tap#3](https://github.com/prova-rs/homebrew-tap/issues/3)). Update both, or use
+a [release binary](#release-binaries) instead; it needs neither.
+:::
 
 The tap's formulas are generated automatically from each release — see [prova-rs/homebrew-tap](https://github.com/prova-rs/homebrew-tap).
 
@@ -37,14 +49,17 @@ There is no prebuilt **macOS x86_64** archive — on an Intel Mac, build from so
 
 The Linux archives need glibc 2.39 or later (Ubuntu 24.04, Debian 13, Fedora 40 and later). On an older distribution, build from source.
 
-Download, extract, and put the binary on your `PATH`:
+Download, check the checksum, extract, and put the binary on your `PATH`:
 
 ```shell
 # The one place to change — see https://github.com/prova-rs/prova/releases/latest
 VERSION=v0.30.14
+ARCHIVE=prova-$VERSION-linux-x86_64.tar.gz
 
-curl -LO https://github.com/prova-rs/prova/releases/download/$VERSION/prova-$VERSION-linux-x86_64.tar.gz
-tar -xzf prova-$VERSION-linux-x86_64.tar.gz
+curl -fLO https://github.com/prova-rs/prova/releases/download/$VERSION/$ARCHIVE
+curl -fLO https://github.com/prova-rs/prova/releases/download/$VERSION/$ARCHIVE.sha256
+sha256sum -c $ARCHIVE.sha256        # macOS: shasum -a 256 -c $ARCHIVE.sha256
+tar -xzf $ARCHIVE
 sudo mv prova-$VERSION-linux-x86_64/prova /usr/local/bin/
 ```
 

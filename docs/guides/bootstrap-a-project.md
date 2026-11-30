@@ -9,8 +9,8 @@ suite, lanes for clippy, the unwrap census, unit tests and coverage, committed b
 that runs the same lanes. The project can be brand new or years old; `prova init rust-project`
 never overwrites a file the project already has.
 
-For a project that is not Rust, `prova init project` renders the manifest and a starter suite
-without the cargo lanes; [Scaffolding](../running-prova/scaffolding.md) lists every archetype.
+Prova works with any language. For a project that is not Rust, see [Not Rust?](#not-rust) below;
+[Scaffolding](../running-prova/scaffolding.md) lists every archetype.
 
 ## 1. Retrofit the project
 
@@ -127,6 +127,45 @@ For example, an unused variable:
           16 |     let unused = 1;
              = note: `-D unused-variables` implied by `-D warnings`
 ```
+
+## Not Rust?
+
+`prova init project` renders the manifest, a shared `lib` package and a starter suite, without the
+cargo lanes. Like `rust-project`, it never overwrites a file the project already has.
+
+```shell
+prova init project
+```
+
+From there, turn each check the project already runs into a proof. Two building blocks cover most
+of it:
+
+- **A command that passes or fails by exit code** — a linter, a formatter check, `go vet`,
+  `helm lint`. Run it with `shell.run` and `check = true`, and a non-zero exit fails the proof.
+- **A test suite that writes JUnit XML** — `go test` through `gotestsum`, `mvn test`, `pytest
+  --junitxml`. `junit.verify` runs it, reads the results, and reports each case by name.
+
+```lua
+-- proofs/checks.prova.lua
+prova.test("go vet is clean", { tags = { "quality" } }, function(t)
+  shell.run("go vet ./...", { check = true })
+end)
+
+prova.test("shellcheck is clean", { tags = { "quality" }, requires = { "shellcheck" } }, function(t)
+  shell.run("shellcheck --severity=style scripts/*.sh", { check = true })
+end)
+
+prova.test("the Go tests pass", { tags = { "unit" } }, function(t)
+  junit.verify(t, { run = "gotestsum --junitfile out/junit.xml", results = "out/junit.xml" })
+end)
+```
+
+`requires` skips a proof, with a reason, on a machine that lacks the tool. Put the tools CI must
+have in `[profiles.ci] must_run`, so a runner that lost one fails instead of skipping. `prova learn
+authoring` and `prova introspect shell.run` cover the rest of the API.
+
+The rendered `.github/workflows/proofs.yaml` runs the same suite through `prova-rs/run-action`, with
+both actions pinned to commit SHAs.
 
 ## Next
 

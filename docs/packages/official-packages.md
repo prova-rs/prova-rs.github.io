@@ -23,6 +23,9 @@ Every resource package's `X.container(ctx, opts?)` returns the standard resource
 | `parallels` | A Parallels VM as a **topology** — black-box test a full-OS target Docker can't contain | [prova-rs/prova-parallels](https://github.com/prova-rs/prova-parallels) |
 | `xcodebuild` | Run and decode Xcode test bundles — enumerate, build-for-testing, and per-case results from `xcresult` | [prova-rs/prova-xcodebuild](https://github.com/prova-rs/prova-xcodebuild) |
 
+`parallels` is released, but its live self-test skips wherever Parallels Desktop isn't installed,
+which includes CI, so no automated run proves it. Treat it as experimental.
+
 Two more are worth knowing about. `kubernetes`
 ([prova-rs/prova-kubernetes](https://github.com/prova-rs/prova-kubernetes)) is a scaffolded repository
 whose API is not built out yet, so use `kind` for clusters today. `aegis` is a community package,

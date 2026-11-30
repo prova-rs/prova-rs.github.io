@@ -77,6 +77,7 @@ Being good at the acceptance layer means being honest about the boundary:
 - **In-language unit testing** stays with pytest, JUnit, Go, and friends. Prova cannot mock a Java private method from Lua, and does not pretend to. The line: if the assertion needs to reach inside a process's memory, it is out of scope; if it observes the system from outside, it is Prova's.
 - **Load and performance testing** stays with k6 and Gatling. Prova asserts on the correctness of behavior, not on throughput distributions.
 - **Formal verification** stays with proof assistants and model checkers. Prova's proofs are executable and behavioral, not mathematical.
+- **Task running** stays with `make`, `just`, npm scripts, and your build tool. Prova does not replace a `Makefile`'s build, release, or dev-loop targets. It runs checks and proofs, each with a pass or fail and a reason, and it wraps the commands you already have (`go vet`, `helm lint`, a test suite that writes JUnit XML) as checks. Keep the `Makefile`; let prova prove what its targets produce.
 
 ## Relationship to Archetect
 
