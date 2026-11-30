@@ -9,7 +9,8 @@ suite, lanes for clippy, the unwrap census, unit tests and coverage, committed b
 that runs the same lanes. The project can be brand new or years old; `prova init rust-project`
 never overwrites a file the project already has.
 
-Prova works with any language. For a project that is not Rust, see [Not Rust?](#not-rust) below;
+Prova works with any language. For a project that is not Rust, see [Not Rust?](#not-rust) below
+and the page for your language under [Languages](../languages/index.md);
 [Scaffolding](../running-prova/scaffolding.md) lists every archetype.
 
 ## 1. Retrofit the project
@@ -160,12 +161,16 @@ prova.test("the Go tests pass", { tags = { "unit" } }, function(t)
 end)
 ```
 
+[Languages](../languages/index.md) has the full set of lanes for Go, Python, TypeScript, Java,
+.NET, shell and Helm, each verified against a sample project.
+
 `requires` skips a proof, with a reason, on a machine that lacks the tool. Put the tools CI must
 have in `[profiles.ci] must_run`, so a runner that lost one fails instead of skipping. `prova learn
 authoring` and `prova introspect shell.run` cover the rest of the API.
 
-The rendered `.github/workflows/proofs.yaml` runs the same suite through `prova-rs/run-action`, with
-both actions pinned to commit SHAs.
+The rendered `.github/workflows/proofs.yaml` runs the same suite through `prova-rs/run-action@v1`.
+Floating major tags bring compatible fixes without a bump; if your policy requires commit SHAs, pin
+them in your copy.
 
 ## Next
 
