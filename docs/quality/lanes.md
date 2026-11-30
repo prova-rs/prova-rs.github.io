@@ -100,7 +100,7 @@ clones become standing debt to pay down, not a wall of red.
 The archetype is served by the [package registry](../packages/using-packages.md) rather than
 listed by `prova init --list`; any archetype a configured registry serves can be named directly.
 Other languages use the same pieces (`junit.verify`, `sarif.verify`, `measure.ratchet`) and the same
-lane names; packaging them as an organization's own init archetype is what makes the lanes
+lane names; [Languages](../languages/index.md) has a page for each; packaging them as an organization's own init archetype is what makes the lanes
 identical across its repositories.
 
 ## Next

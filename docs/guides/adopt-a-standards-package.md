@@ -47,7 +47,8 @@ is on disk:
 In a repository with no `Cargo.toml`, only `repo` and `prova-suite` apply, so the package checks
 the repository and its prova setup but nothing about the code. A repository can't add its own rules
 to `check()`; that is deliberate, so every adopter is held to the same bar. Keep language checks as
-your own proofs beside it ([Not Rust?](./bootstrap-a-project.md#not-rust)). Go, shell and Helm
+your own proofs beside it; the page for your language under [Languages](../languages/index.md) has
+them. Go, shell and Helm
 profiles are proposed in
 [prova-project-standards#1](https://github.com/p6m-run/prova-project-standards/issues/1).
 :::
