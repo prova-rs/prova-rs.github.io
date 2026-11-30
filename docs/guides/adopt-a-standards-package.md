@@ -34,8 +34,23 @@ is held to it on its next resolve; a breaking change would be a deliberate move 
 require("project-standards").check {}
 ```
 
-That is the whole adoption. The package detects which profiles apply from what is on disk: a
-repository with a `Cargo.toml` gets the cargo rules, one without does not.
+That is the whole adoption. The package detects which profiles (groups of rules) apply from what
+is on disk:
+
+| Profile | Applies when | Checks |
+|---|---|---|
+| `repo` | always | a README and a `.gitignore` |
+| `prova-suite` | always | the manifest, the prova floor, retired keys, proof naming, pinned dependencies, the CI profile |
+| `cargo` | a `Cargo.toml` is present | edition and resolver, `target/` ignored, the quality lanes, clippy at `-D warnings`, no blanket `allow`s, a committed baseline, formatting |
+
+:::note[Outside Rust]
+In a repository with no `Cargo.toml`, only `repo` and `prova-suite` apply, so the package checks
+the repository and its prova setup but nothing about the code. A repository can't add its own rules
+to `check()`; that is deliberate, so every adopter is held to the same bar. Keep language checks as
+your own proofs beside it ([Not Rust?](./bootstrap-a-project.md#not-rust)). Go, shell and Helm
+profiles are proposed in
+[prova-project-standards#1](https://github.com/p6m-run/prova-project-standards/issues/1).
+:::
 
 ## 3. Run it and read the result
 
