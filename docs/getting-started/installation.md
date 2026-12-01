@@ -21,7 +21,7 @@ To pin a major line or an exact version:
 
 ```shell
 brew install prova-rs/tap/prova@0         # latest stable 0.x
-brew install prova-rs/tap/prova@0.30.14   # exactly 0.30.14
+brew install prova-rs/tap/prova@0.30.15   # exactly 0.30.15
 ```
 
 Homebrew serves the macOS arm64 and Linux builds. On an Intel Mac there is no prebuilt binary, and
@@ -53,7 +53,7 @@ Download, check the checksum, extract, and put the binary on your `PATH`:
 
 ```shell
 # The one place to change — see https://github.com/prova-rs/prova/releases/latest
-VERSION=v0.30.14
+VERSION=v0.30.15
 ARCHIVE=prova-$VERSION-linux-x86_64.tar.gz
 
 curl -fLO https://github.com/prova-rs/prova/releases/download/$VERSION/$ARCHIVE
