@@ -16,7 +16,7 @@ Every resource package's `X.container(ctx, opts?)` returns the standard resource
 | `kafka` | Kafka topics/streams — over the console tools: `create_topic` / `produce` / `consume` | [prova-rs/prova-kafka](https://github.com/prova-rs/prova-kafka) |
 | `pulsar` | Apache Pulsar standalone — over `pulsar-client`: `produce` / `consume` (heavy image; slow first boot) | [prova-rs/prova-pulsar](https://github.com/prova-rs/prova-pulsar) |
 | `rabbitmq` | RabbitMQ (AMQP) — over `rabbitmqadmin`: `declare_queue` / `publish` / `get` | [prova-rs/prova-rabbitmq](https://github.com/prova-rs/prova-rabbitmq) |
-| `s3` | S3-compatible object store (MinIO) — over `mc`: `put` / `get` / `list` / buckets, with credential fields on the resource | [prova-rs/prova-s3](https://github.com/prova-rs/prova-s3) |
+| `s3` | S3-compatible object store (RustFS), driven with the host's `curl --aws-sigv4`: `put` / `get` / `list` / buckets, with credential fields on the resource | [prova-rs/prova-s3](https://github.com/prova-rs/prova-s3) |
 | `mongodb` | MongoDB — docker-exec over the `mongosh` CLI | [prova-rs/prova-mongodb](https://github.com/prova-rs/prova-mongodb) |
 | `vault` | HashiCorp Vault — ephemeral dev-mode server, KV v2 seeded and asserted over the `vault` CLI | [prova-rs/prova-vault](https://github.com/prova-rs/prova-vault) |
 | `kind` | A real Kubernetes cluster (kind) as a **topology** — black-box test operators, CRDs, and chart probes against a live control plane | [prova-rs/prova-kind](https://github.com/prova-rs/prova-kind) |

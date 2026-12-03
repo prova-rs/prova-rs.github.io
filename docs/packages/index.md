@@ -11,7 +11,7 @@ In Prova, **everything is a package**: your project, the libraries it depends on
 
 Bundling a native client for every database and broker would bloat the binary, privilege some technologies over others, and chain Prova's release cycle to a dozen driver ecosystems. Packages invert that:
 
-- **Zero native dependencies.** A resource package is Lua all the way down. It provisions an ephemeral container with [`prova.containerized`](./authoring-packages.md#provacontainerized) and drives the CLI *already inside the image* via `container:run` — `psql` for Postgres, `redis-cli` for Redis, `mc` for MinIO. No driver to compile, nothing to install.
+- **Zero native dependencies.** A resource package is Lua all the way down. It provisions an ephemeral container with [`prova.containerized`](./authoring-packages.md#provacontainerized) and drives the CLI *already inside the image* via `container:run` — `psql` for Postgres, `redis-cli` for Redis, `mysql` for MySQL. No driver to compile, nothing to install.
 - **Core stays domain-agnostic.** Prova ships the primitives (Docker, shell, HTTP, parsing helpers); packages ship the domain knowledge (readiness quirks, connection URLs, client verbs). Adding a technology never requires a new Prova release.
 - **The same grammar everywhere.** Every resource package's `X.container(ctx, opts?)` returns the same standard resource shape — `{ client, url, container, host, port }` — so once you've used one, you've used them all.
 
@@ -44,4 +44,4 @@ Prova fetches the repo into a local cache (pinned by ref, reused across runs), r
 
 1. **[Using Packages](./using-packages.md)** — the `[dependencies]` schema in `prova.toml`, every source form (local path, git URL, `owner/repo@ref` shorthand, `[sources]` aliases), searching the registry with `prova packages`, the `-P/--package` flag, caching and freshness, and IDE integration.
 2. **[Authoring Packages](./authoring-packages.md)** — build your own: `prova init package`, the dual-role `prova.toml`, the `prova.containerized` spec, the `container:run` + `prova.parse` toolkit, and `prova package lint` — walked through the real Postgres package.
-3. **[Official Packages](./official-packages.md)** — the `prova-rs` catalog: Postgres, MySQL, Redis, Kafka, Pulsar, RabbitMQ, S3/MinIO, MongoDB, Vault, kind, Parallels, and xcodebuild.
+3. **[Official Packages](./official-packages.md)** — the `prova-rs` catalog: Postgres, MySQL, Redis, Kafka, Pulsar, RabbitMQ, S3, MongoDB, Vault, kind, Parallels, and xcodebuild.

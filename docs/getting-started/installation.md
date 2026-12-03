@@ -21,18 +21,14 @@ To pin a major line or an exact version:
 
 ```shell
 brew install prova-rs/tap/prova@0         # latest stable 0.x
-brew install prova-rs/tap/prova@0.30.14   # exactly 0.30.14
+brew install prova-rs/tap/prova@0.30.15   # exactly 0.30.15
 ```
 
 Homebrew serves the macOS arm64 and Linux builds. On an Intel Mac there is no prebuilt binary, and
 `brew install` refuses rather than install one that cannot run: build from source instead (below).
 
-:::note["Your Xcode is too outdated"]
-The formulae install a prebuilt binary but don't publish bottles yet, so on macOS Homebrew treats
-the install as a source build and requires the newest Xcode and Command Line Tools before it
-proceeds ([homebrew-tap#3](https://github.com/prova-rs/homebrew-tap/issues/3)). Update both, or use
-a [release binary](#release-binaries) instead; it needs neither.
-:::
+Every formula ships a bottle, so `brew install` pours the prebuilt binary and needs neither Xcode
+nor the Command Line Tools.
 
 The tap's formulas are generated automatically from each release — see [prova-rs/homebrew-tap](https://github.com/prova-rs/homebrew-tap).
 
