@@ -100,7 +100,7 @@ Each test becomes a `<testcase>`: the last `›` segment of the node path is its
 The composite action `prova-rs/run-action` installs a released `prova` binary (no Rust toolchain, no build step) and runs your suite. With a `prova.toml` checked in, the minimal job is:
 
 ```yaml
-- uses: actions/checkout@v4
+- uses: actions/checkout@v5
 - uses: prova-rs/run-action@v1
   with:
     version: v0.30.14      # pin explicitly; see the note below
@@ -173,7 +173,7 @@ jobs:
     env:
       DATABASE_URL: postgres://postgres:secret@localhost:5432/orders
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: prova-rs/run-action@v1
         with:
           profile: ci
